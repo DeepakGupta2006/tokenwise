@@ -16,23 +16,27 @@ Tiers are ONE scale across all providers. A provider's second-best model is not 
 
 | Model | Tier | Why | Public source |
 | --- | --- | --- | --- |
-| Claude Fable 5.2 | 1 | Anthropic's top publicly available model, priced as a flagship | TODO: add link |
-| gpt-6.3-astra | 1 | OpenAI's flagship in the GPT-6 line | TODO: add link |
-| Gemini 4 Carbon | 1 | Google's top Gemini 4 model | TODO: add link |
-| Claude Sonnet 5.5 | 2 | Anthropic's general-purpose model | TODO: add link |
-| gpt-6.1-terra | 2 | Mid-priced GPT-6 model | TODO: add link |
-| Gemini 4 Hydrogen | 2 | Middle of the Gemini 4 line | TODO: add link |
-| Mistral Large 4 | 2 | Mistral's largest model, priced well below the flagships | TODO: add link |
-| deepseek-v4-pro | 2 | DeepSeek's larger model | TODO: add link |
-| Meta Muse Spark Open 816B (Together) | 2 | Largest open-weight model in the table | TODO: add link |
-| Claude Haiku 5.5 | 3 | Anthropic's smallest model | TODO: add link |
-| gpt-6-luna | 3 | Cheapest model in the GPT-6 line | TODO: add link |
-| Gemini 3.5 Flash-Lite | 3 | Google's smallest text model | TODO: add link |
-| Mistral Small 4 | 3 | Mistral's small model | TODO: add link |
-| Ministral 3 (3B) | 3 | Smallest Mistral model | TODO: add link |
-| deepseek-flash | 3 | DeepSeek's fast, cheap model | TODO: add link |
-| Meta Muse Glimmer 30B (Together) | 3 | Small open-weight model | TODO: add link |
+| Claude Fable 5.2 | 1 | Anthropic's top publicly available model, priced as a flagship | https://platform.claude.com/docs/about-claude/pricing |
+| gpt-6.3-astra | 1 | OpenAI's flagship in the GPT-6 line | https://developers.openai.com/api/docs/pricing |
+| Gemini 4 Carbon | 1 | Google's top Gemini 4 model | https://aistudio.google.com/docs/pricing |
+| Claude Sonnet 5.5 | 2 | Anthropic's general-purpose model | https://platform.claude.com/docs/about-claude/pricing |
+| gpt-6.1-terra | 2 | Mid-priced GPT-6 model | https://developers.openai.com/api/docs/pricing |
+| Gemini 4 Hydrogen | 2 | Middle of the Gemini 4 line | https://aistudio.google.com/docs/pricing |
+| Mistral Large 4 | 2 | Mistral's largest model, priced well below the flagships | https://docs.mistral.ai/inference/pricing |
+| deepseek-v4-pro | 2 | DeepSeek's larger model | https://api-docs.deepseek.com/quick_start/pricing |
+| Meta Muse Spark Open 816B (Together) | 2 | Largest open-weight model in the table | https://docs.together.ai/docs/serverless/models |
+| Claude Haiku 5.5 | 3 | Anthropic's smallest model | https://platform.claude.com/docs/about-claude/pricing |
+| gpt-6-luna | 3 | Cheapest model in the GPT-6 line | https://developers.openai.com/api/docs/pricing |
+| Gemini 3.5 Flash-Lite | 3 | Google's smallest text model | https://aistudio.google.com/docs/pricing |
+| Mistral Small 4 | 3 | Mistral's small model | https://docs.mistral.ai/inference/pricing |
+| Ministral 3 (3B) | 3 | Smallest Mistral model | https://docs.mistral.ai/inference/pricing |
+| deepseek-flash | 3 | DeepSeek's fast, cheap model | https://api-docs.deepseek.com/quick_start/pricing |
+| Meta Muse Glimmer 30B (Together) | 3 | Small open-weight model | https://docs.together.ai/docs/serverless/models |
 
 ## Honest note
 
-These placements are my judgment from each provider's own naming and price position. They are not yet backed by benchmark data. Before submitting, replace each "TODO: add link" with a public source: the provider's model docs page, the LMArena leaderboard, or a published benchmark (for example MMLU or HumanEval results from the model card). Where a placement stays a judgment call, say so in that row. Move a model between tiers if its benchmark results say it belongs elsewhere (the tier lives in `src/lib/data/models.ts`).
+These placements are my judgment. The "Public source" column links to each provider's own page that lists the model and its price, so you can see how the provider names and prices it (flagship, mid or small). That supports the placement but does not prove it: a provider's own naming is not an independent quality measurement.
+
+I have not yet backed the tiers with benchmark data. To check a placement, compare the models on an independent leaderboard such as LMArena (https://lmarena.ai/leaderboard) or on the benchmark results in each model card. If a model clearly belongs in another tier, change `tier` in `src/lib/data/models.ts` and move its row here, with the link to the evidence.
+
+The tier boundaries are also a simplification. "Mid" covers models that are noticeably different from each other, so the engine treats every tier-2 model as good enough for the same work.
