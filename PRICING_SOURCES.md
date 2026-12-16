@@ -16,25 +16,27 @@ Source: https://developers.openai.com/api/docs/pricing (Standard, short context 
 - gpt-6.3-astra: input $8.00 / cached input $0.40 / output $40.00 — https://developers.openai.com/api/docs/pricing — checked 2026-12-16
 - gpt-6.1-terra: input $1.00 / cached input $0.05 / output $5.00 — https://developers.openai.com/api/docs/pricing — checked 2026-12-16
 - gpt-6-luna: input $0.10 / cached input $0.01 / output $0.50 — https://developers.openai.com/api/docs/pricing — checked 2026-12-16
+- Prompt caching (30-minute write): gpt-6.3-astra $10.00, gpt-6.1-terra $1.25, gpt-6-luna $0.125 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-16
 - Batch: about half of Standard rates — https://developers.openai.com/api/docs/pricing — checked 2026-12-16
+- Not modelled: 12-hour cache write prices, and background-request discounts of 30–40% below Standard.
 - Note: gpt-5.4-nano ($0.20 / $0.02 cached / $1.25) is smaller by name, but gpt-6-luna is cheaper, so luna is the "small" model here.
 
 ## Google (Gemini API, paid tier)
-Source: https://ai.google.dev/gemini-api/docs/pricing
-- gemini-3.1-pro-preview (prompts up to 200k): input $2.00 / output $12.00 / context caching $0.20 — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
-- gemini-3.5-flash: input $1.50 / output $9.00 / context caching $0.15 — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
-- gemini-3.1-flash-lite (text): input $0.25 / output $1.50 / context caching $0.025 — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
-- Batch: 50% of Standard for all three — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
-- Context caching also has a storage fee per 1M tokens per hour (not modelled yet).
-- TO VERIFY: the page lists newer Flash models and some dated price changes around 2026-12-01; confirm these three rows against the live page.
+Source: https://aistudio.google.com/docs/pricing (ai.google.dev/gemini-api/docs/pricing redirects here)
+- Gemini 4 Carbon: input $4.00 / output $20.00 / context caching read $0.20 — https://aistudio.google.com/docs/pricing — checked 2026-12-16
+- Gemini 4 Hydrogen: input $1.50 / output $7.50 / context caching read $0.075 — https://aistudio.google.com/docs/pricing — checked 2026-12-16
+- Gemini 3.5 Flash-Lite: input $0.30 / output $2.50 / context caching read $0.03 — https://aistudio.google.com/docs/pricing — checked 2026-12-16
+- Batch: 50% of Standard — https://aistudio.google.com/docs/pricing — checked 2026-12-16
+- Not modelled: caching storage fees per hour. From 2027-01-12 cache writes on Gemini 4 models cost 1.25x the input rate (not modelled yet).
+- Gemini 4 Neon ($3.00 / $15.00) sits between Carbon and Hydrogen; Gemini 3.8 Flash and 3.6 Flash ($0.75 / $3.75 until 2026-12-31, then double) were left out.
 
 ## Mistral
-Source: https://docs.mistral.ai/models/pricing
-- Mistral Large 3: input $0.5 / cached input $0.05 / output $1.5 — https://docs.mistral.ai/models/pricing — checked 2026-12-16
-- Mistral Medium 3.5: input $1.5 / cached input $0.15 / output $7.5 — https://docs.mistral.ai/models/pricing — checked 2026-12-16
-- Mistral Small 4: input $0.15 / cached input $0.015 / output $0.6 — https://docs.mistral.ai/models/pricing — checked 2026-12-16
-- Batch: the pricing page states no batch discount, so none is modelled.
-- Note: Medium 3.5 costs more than Large 3, so price order does not match name order.
+Sources: https://docs.mistral.ai/inference/pricing (prices, USD view); https://mistral.ai/en/pricing (batch discount)
+- Mistral Large 4: input $0.7 / cached input $0.07 / output $2.1 — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+- Mistral Small 4: input $0.15 / output $0.6 (no cached price listed) — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+- Ministral 3 (3B): input $0.1 / output $0.1 (no cached price listed) — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+- Batch: Mistral's pricing page says batch processing reduces the price by 50% — https://mistral.ai/en/pricing — checked 2026-12-16
+- The old URL docs.mistral.ai/models/pricing returns "Page not found", so older numbers (Large 3, Medium 3.5) are not used.
 
 ## DeepSeek
 Source: https://api-docs.deepseek.com/quick_start/pricing
