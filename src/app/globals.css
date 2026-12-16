@@ -3,6 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --border: #71717a;
+  --series-1: #257de0;
 }
 
 @theme inline {
@@ -16,6 +18,8 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --border: #71717a;
+    --series-1: #338ced;
   }
 }
 
