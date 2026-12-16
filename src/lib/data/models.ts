@@ -1,29 +1,215 @@
 import type { ModelPrice } from '../engine/types';
 
 /**
- * Price table for the cost engine.
+ * Price table for the cost engine. USD per 1M tokens.
+ * Every entry is mirrored in PRICING_SOURCES.md with the same URL and date.
  *
- * RULES
- * - Copy every number from the provider's OFFICIAL pricing page (open it yourself).
- * - Prices are USD per 1M tokens.
- * - Set sourceUrl to that page and checkedOn to the day you checked it.
- * - Add 3 models per provider: flagship, mid and small.
- *   Providers: openai, anthropic, google, mistral, deepseek, groq (or Llama on Together).
- * - Mirror every entry in PRICING_SOURCES.md.
+ * Assumptions (also logged in BUILD_LOG.md):
+ * - "flagship / mid / small" is our own grouping within each provider (see MODEL_TIERS.md).
+ * - DeepSeek bills peak and off-peak rates; we use PEAK (worst case, conservative).
+ * - Anthropic Haiku 5.5 and Google Pro use the standard short-prompt rate
+ *   (Haiku up to 100k tokens, Gemini Pro up to 200k tokens).
+ * - cacheWritePerM is only set where the provider charges extra to write the cache.
+ * - batchDiscount is only set where the provider's page states it.
  */
 export const MODELS: ModelPrice[] = [
-  // Example shape (replace with real values from the pricing page):
-  // {
-  //   id: 'anthropic-model-name',
-  //   provider: 'anthropic',
-  //   name: 'Model name exactly as written on the page',
-  //   tier: 'flagship',
-  //   inputPerM: 0,
-  //   outputPerM: 0,
-  //   cacheReadPerM: 0,
-  //   cacheWritePerM: 0,
-  //   batchDiscount: 0.5,
-  //   sourceUrl: 'https://...',
-  //   checkedOn: '2026-12-15',
-  // },
+  // ---------- Anthropic ----------
+  {
+    id: 'anthropic-fable-5-2',
+    provider: 'anthropic',
+    name: 'Claude Fable 5.2',
+    tier: 'flagship',
+    inputPerM: 8,
+    outputPerM: 40,
+    cacheWritePerM: 10,
+    cacheReadPerM: 0.2,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://platform.claude.com/docs/about-claude/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'anthropic-sonnet-5-5',
+    provider: 'anthropic',
+    name: 'Claude Sonnet 5.5',
+    tier: 'mid',
+    inputPerM: 2,
+    outputPerM: 10,
+    cacheWritePerM: 2.5,
+    cacheReadPerM: 0.1,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://platform.claude.com/docs/about-claude/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'anthropic-haiku-5-5',
+    provider: 'anthropic',
+    name: 'Claude Haiku 5.5',
+    tier: 'small',
+    inputPerM: 0.1,
+    outputPerM: 0.5,
+    cacheWritePerM: 0.125,
+    cacheReadPerM: 0.01,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://platform.claude.com/docs/about-claude/pricing',
+    checkedOn: '2026-12-16',
+  },
+
+  // ---------- OpenAI ----------
+  {
+    id: 'openai-gpt-6-3-astra',
+    provider: 'openai',
+    name: 'gpt-6.3-astra',
+    tier: 'flagship',
+    inputPerM: 8,
+    outputPerM: 40,
+    cacheReadPerM: 0.4,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://developers.openai.com/api/docs/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'openai-gpt-6-1-terra',
+    provider: 'openai',
+    name: 'gpt-6.1-terra',
+    tier: 'mid',
+    inputPerM: 1,
+    outputPerM: 5,
+    cacheReadPerM: 0.05,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://developers.openai.com/api/docs/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'openai-gpt-6-luna',
+    provider: 'openai',
+    name: 'gpt-6-luna',
+    tier: 'small',
+    inputPerM: 0.1,
+    outputPerM: 0.5,
+    cacheReadPerM: 0.01,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://developers.openai.com/api/docs/pricing',
+    checkedOn: '2026-12-16',
+  },
+
+  // ---------- Google (Gemini API, paid tier, standard) ----------
+  {
+    id: 'google-gemini-3-1-pro-preview',
+    provider: 'google',
+    name: 'Gemini 3.1 Pro (preview)',
+    tier: 'flagship',
+    inputPerM: 2,
+    outputPerM: 12,
+    cacheReadPerM: 0.2,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'google-gemini-3-5-flash',
+    provider: 'google',
+    name: 'Gemini 3.5 Flash',
+    tier: 'mid',
+    inputPerM: 1.5,
+    outputPerM: 9,
+    cacheReadPerM: 0.15,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'google-gemini-3-1-flash-lite',
+    provider: 'google',
+    name: 'Gemini 3.1 Flash-Lite',
+    tier: 'small',
+    inputPerM: 0.25,
+    outputPerM: 1.5,
+    cacheReadPerM: 0.025,
+    batchDiscount: 0.5,
+    sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
+    checkedOn: '2026-12-16',
+  },
+
+  // ---------- Mistral (no batch discount stated on the pricing page) ----------
+  {
+    id: 'mistral-large-3',
+    provider: 'mistral',
+    name: 'Mistral Large 3',
+    tier: 'flagship',
+    inputPerM: 0.5,
+    outputPerM: 1.5,
+    cacheReadPerM: 0.05,
+    sourceUrl: 'https://docs.mistral.ai/models/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'mistral-medium-3-5',
+    provider: 'mistral',
+    name: 'Mistral Medium 3.5',
+    tier: 'mid',
+    inputPerM: 1.5,
+    outputPerM: 7.5,
+    cacheReadPerM: 0.15,
+    sourceUrl: 'https://docs.mistral.ai/models/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'mistral-small-4',
+    provider: 'mistral',
+    name: 'Mistral Small 4',
+    tier: 'small',
+    inputPerM: 0.15,
+    outputPerM: 0.6,
+    cacheReadPerM: 0.015,
+    sourceUrl: 'https://docs.mistral.ai/models/pricing',
+    checkedOn: '2026-12-16',
+  },
+
+  // ---------- DeepSeek (PEAK rates; off-peak is half) ----------
+  {
+    id: 'deepseek-v4-pro',
+    provider: 'deepseek',
+    name: 'deepseek-v4-pro',
+    tier: 'flagship',
+    inputPerM: 1.32,
+    outputPerM: 3.96,
+    cacheReadPerM: 0.044,
+    sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'deepseek-flash',
+    provider: 'deepseek',
+    name: 'deepseek-flash',
+    tier: 'small',
+    inputPerM: 0.3,
+    outputPerM: 1.2,
+    cacheReadPerM: 0.006,
+    sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
+    checkedOn: '2026-12-16',
+  },
+
+  // ---------- Open-weight model on a hosted provider (Together AI, Meta models) ----------
+  {
+    id: 'together-muse-spark-open-816b',
+    provider: 'together',
+    name: 'Meta Muse Spark Open 816B A42B (Together)',
+    tier: 'flagship',
+    inputPerM: 1.25,
+    outputPerM: 4.25,
+    cacheReadPerM: 0.15,
+    sourceUrl: 'https://docs.together.ai/docs/serverless/models',
+    checkedOn: '2026-12-16',
+  },
+  {
+    id: 'together-muse-glimmer-30b',
+    provider: 'together',
+    name: 'Meta Muse Glimmer 30B (Together)',
+    tier: 'small',
+    inputPerM: 0.35,
+    outputPerM: 1.5,
+    cacheReadPerM: 0.04,
+    sourceUrl: 'https://docs.together.ai/docs/serverless/models',
+    checkedOn: '2026-12-16',
+  },
 ];

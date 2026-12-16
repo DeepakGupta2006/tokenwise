@@ -1,4 +1,4 @@
-export type Provider = 'openai' | 'anthropic' | 'google' | 'mistral' | 'deepseek' | 'groq';
+export type Provider = 'openai' | 'anthropic' | 'google' | 'mistral' | 'deepseek' | 'together';
 export type Tier = 'flagship' | 'mid' | 'small';
 export type TaskType = 'chat' | 'classification' | 'summarisation' | 'code' | 'rag' | 'agentic';
 export type Quality = 'frontier' | 'good_enough' | 'cheapest';
