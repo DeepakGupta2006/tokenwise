@@ -41,6 +41,25 @@ The engine tests use a small made-up price table (Big, Mid, Small, Tiny) so ever
 | unique ids | no two models share an id |
 | cache and batch fields | cache read price is not above the input price; batch discount is between 0 and 1 |
 
+## src/lib/workload/workload.test.ts (14 tests, form, saved data and number format)
+
+| Area | Test | What it covers |
+| --- | --- | --- |
+| Form validation | typed text becomes engine input | percentages become shares (50 becomes 0.5) |
+| Form validation | thousands separators | "50,000" and " 1 500 " are read as numbers |
+| Form validation | empty, text, negative, fractional counts | each bad field gets its own message |
+| Form validation | percentages and volumes out of range | 150, -1 and 99,999,999,999,999 are rejected |
+| Form validation | unknown model | a model not in the price table is rejected |
+| Saved data | round trip | what is saved is read back unchanged |
+| Saved data | nothing, broken JSON, wrong shape | returns null, so the page starts fresh instead of crashing |
+| Saved data | wrong version, empty list, too many lines | returns null |
+| Saved data | bad task, unknown model, repeated ids | returns null |
+| Form to engine | valid lines | 50,000 requests at $8 / $40 per 1M gives $1,400, checked by hand |
+| Form to engine | one invalid line | no result, and the error points at the right line |
+| Form to engine | several lines | totals are the sum of the lines |
+| Money format | whole dollars for big amounts, cents for small | $1,235 and $12.30 |
+| Money format | never -$0.00 or NaN | tiny negatives and NaN show $0.00 |
+
 ## Still to add
 
 - At least 2 tests for validating LLM intake output (Day 4): valid output passes; wrong model name, negative number, missing field and non-JSON output are rejected.
