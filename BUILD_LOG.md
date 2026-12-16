@@ -21,11 +21,11 @@ Live: https://tokenwise-rho.vercel.app
 
 ## Day 3 — 2026-12-17
 
-**Hours worked:**
-**Shipped today:**
-**Learned:**
-**Stuck on:**
-**Tomorrow:**
+**Hours worked:** 3
+**Shipped today:** Built the workload form (up to 10 workloads, each with model, use, requests, input and output tokens, quality bar, repeated-prompt share and batchable share) and the results page: headline savings, a bar chart of savings by lever with a table that explains each lever, the three cheapest options per workload, and a list of assumptions. Inputs are checked with Zod and saved in the browser, and broken or outdated saved data is ignored instead of crashing the page. Added messages for the honest cases: under $50 a month saved says the setup is already efficient, over $1,000 a month suggests a call, and zero volume or no savings each get their own message. Added 14 tests (35 in total). Lighthouse on mobile, run locally: Performance 93, Accessibility 100, Best Practices 100.
+**Learned:** The production build refused the chart library, because it uses random ids and Next.js will not prerender those, so the chart is now loaded in the browser only. React's lint rule also forbids setting state directly inside an effect, so saved data is read in a callback instead. Keeping numbers as typed text in the form lets people clear a field or type "50,000" without the form fighting them.
+**Stuck on:** What to show when one workload has a bad value. I chose to show no results until every workload is valid, so the totals can never quietly leave a workload out.
+**Tomorrow:** Build the plain-English intake: an API route that turns a description into workload lines, checks the model output with Zod, falls back to the manual form when the output is invalid, limits requests per visitor, and stops all calls once a daily spend cap is reached. Write PROMPTS.md and at least 2 tests for validating the model output. Send the customer-call messages if not done.
 
 ## Day 4 — 2026-12-18
 
@@ -60,4 +60,6 @@ Live: https://tokenwise-rho.vercel.app
 - 2026-12-16: Quality tiers are one shared scale across providers (1 flagship, 2 mid, 3 small), placed by my judgment and recorded in MODEL_TIERS.md. They are not benchmark results.
 - 2026-12-16: The engine assumes 60% of requests are easy enough to route to a small model, 90% of cacheable tokens hit the cache, and a 20% committed discount. Current cost is list price with no discounts.
 - 2026-12-16: DeepSeek has only two models, so it has no model in the flagship tier.
+- 2026-12-17: Inputs are saved in the browser only (localStorage). This changes on Day 5 if reports are saved to a server, and the text on the page must change with it.
+- 2026-12-17: The page shows no results until every workload is valid, so totals never leave a workload out.
 - 2026-12-16: OpenAI and Anthropic cache write prices use the short (30-minute and 5-minute) windows. Longer cache windows and OpenAI's background-request discounts are not modelled.
