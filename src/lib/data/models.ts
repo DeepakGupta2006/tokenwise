@@ -5,10 +5,11 @@ import type { ModelPrice } from '../engine/types';
  * Every entry is mirrored in PRICING_SOURCES.md with the same URL and date.
  *
  * Assumptions (also logged in BUILD_LOG.md):
- * - "flagship / mid / small" is our own grouping within each provider (see MODEL_TIERS.md).
+ * - tier is ONE quality scale shared by all providers (flagship = frontier, mid = strong,
+ *   small = good for simple work), not a position inside each provider's own range.
+ *   It is a judgment call; the reasoning and sources are in MODEL_TIERS.md.
  * - DeepSeek bills peak and off-peak rates; we use PEAK (worst case, conservative).
- * - Anthropic Haiku 5.5 and Google Pro use the standard short-prompt rate
- *   (Haiku up to 100k tokens, Gemini Pro up to 200k tokens).
+ * - Anthropic Haiku 5.5 uses the standard short-prompt rate (prompts up to 100k tokens).
  * - cacheWritePerM is only set where the provider charges extra to write the cache.
  * - batchDiscount is only set where the provider's page states it.
  */
@@ -138,7 +139,7 @@ export const MODELS: ModelPrice[] = [
     id: 'mistral-large-4',
     provider: 'mistral',
     name: 'Mistral Large 4',
-    tier: 'flagship',
+    tier: 'mid',
     inputPerM: 0.7,
     outputPerM: 2.1,
     cacheReadPerM: 0.07,
@@ -150,7 +151,7 @@ export const MODELS: ModelPrice[] = [
     id: 'mistral-small-4',
     provider: 'mistral',
     name: 'Mistral Small 4',
-    tier: 'mid',
+    tier: 'small',
     inputPerM: 0.15,
     outputPerM: 0.6,
     batchDiscount: 0.5,
@@ -174,7 +175,7 @@ export const MODELS: ModelPrice[] = [
     id: 'deepseek-v4-pro',
     provider: 'deepseek',
     name: 'deepseek-v4-pro',
-    tier: 'flagship',
+    tier: 'mid',
     inputPerM: 1.32,
     outputPerM: 3.96,
     cacheReadPerM: 0.044,
@@ -198,7 +199,7 @@ export const MODELS: ModelPrice[] = [
     id: 'together-muse-spark-open-816b',
     provider: 'together',
     name: 'Meta Muse Spark Open 816B A42B (Together)',
-    tier: 'flagship',
+    tier: 'mid',
     inputPerM: 1.25,
     outputPerM: 4.25,
     cacheReadPerM: 0.15,
