@@ -13,11 +13,11 @@ Live: https://tokenwise-rho.vercel.app
 
 ## Day 2 — 2026-12-16
 
-**Hours worked:**
-**Shipped today:**
-**Learned:**
-**Stuck on:**
-**Tomorrow:**
+**Hours worked:** 4
+**Shipped today:** Built the cost engine as pure functions: current cost at list price, then model change, prompt caching (priced on the new model), batch and a 20% committed discount, always in that order. Added 18 engine tests, including one that proves the lever savings add up exactly to current cost minus final cost, so nothing is counted twice. Wrote MODEL_TIERS.md (where each of the 16 models sits and why, with a source link for each), TESTS.md and DEVLOG.md. Moved all models onto one shared quality scale. Fixed .gitignore so .env.example is committed.
+**Learned:** My first tiering was relative to each provider, so the engine recommended Mistral Small 4 as a "mid" replacement for a flagship model, which was a bad recommendation. I changed the table so tiers are one quality scale across providers. I also found that `.env*` in .gitignore was hiding .env.example, so it had never reached GitHub.
+**Stuck on:** How to treat "must stay frontier". Switching models would break that promise, so the engine keeps the model and routes only the easy 60% of requests to a small model. Tier placements are still my judgment, backed by provider pages, not by benchmarks.
+**Tomorrow:** Build the workload form (several lines, saved in the browser) and the results page with the savings chart. Message people for the customer conversations.
 
 ## Day 3 — 2026-12-17
 
@@ -56,6 +56,8 @@ Live: https://tokenwise-rho.vercel.app
 - 2026-12-15: I treated 15 December as the release date of the brief, so the deadline is 21 December at 11:59 PM IST.
 - 2026-12-15: Together AI is the open-weight provider, because Groq no longer publishes public prices for its Llama models.
 - 2026-12-16: DeepSeek prices use the peak rate as a conservative choice, because the off-peak rate is half.
-- 2026-12-16: DeepSeek only offers two models, so it has no separate mid-tier model.
-- 2026-12-16: Mistral Small 4 is used as the mid-tier model, and Mistral's 50% batch discount comes from its main pricing page, because the API pricing page lists no batch figure.
+- 2026-12-16: Mistral's 50% batch discount comes from its main pricing page, because the API pricing page lists no batch figure.
+- 2026-12-16: Quality tiers are one shared scale across providers (1 flagship, 2 mid, 3 small), placed by my judgment and recorded in MODEL_TIERS.md. They are not benchmark results.
+- 2026-12-16: The engine assumes 60% of requests are easy enough to route to a small model, 90% of cacheable tokens hit the cache, and a 20% committed discount. Current cost is list price with no discounts.
+- 2026-12-16: DeepSeek has only two models, so it has no model in the flagship tier.
 - 2026-12-16: OpenAI and Anthropic cache write prices use the short (30-minute and 5-minute) windows. Longer cache windows and OpenAI's background-request discounts are not modelled.

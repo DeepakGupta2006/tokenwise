@@ -2,7 +2,9 @@
 
 A free web app that shows engineers and founders how much they could save on LLM API bills. Describe your workload, and get a cost breakdown with cheaper model options, caching, batch and routing savings, and a shareable report.
 
-> Work in progress. Screenshots, demo video and the live URL will be added here.
+Live demo: https://tokenwise-rho.vercel.app
+
+> Work in progress. Screenshots and the demo video will be added here.
 
 ## Quick start
 
