@@ -27,3 +27,47 @@ export interface WorkloadLine {
   cachedPrefixShare: number; // 0..1
   batchableShare: number;    // 0..1
 }
+export type Strategy = 'downgrade' | 'route' | 'keep';
+
+export interface ModelOption {
+  modelId: string;
+  monthly: number; // monthly cost after every lever, including the committed discount
+  tier: 1 | 2 | 3;
+}
+
+export interface LeverSavings {
+  downgrade: number; // model switch, or routing when strategy is 'route'
+  caching: number;
+  batch: number;
+  committed: number;
+}
+
+export interface LineResult {
+  line: WorkloadLine;
+  strategy: Strategy;
+  currentMonthly: number;
+  afterDowngrade: number;
+  afterCaching: number;
+  afterBatch: number;
+  afterCommitted: number;
+  leverSavings: LeverSavings;
+  recommendedModelId: string;
+  routedToModelId?: string;
+  topOptions: ModelOption[];
+  reason: string;
+}
+
+export interface AnalysisTotals {
+  currentMonthly: number;
+  optimizedMonthly: number;
+  monthlySavings: number;
+  annualSavings: number;
+  leverSavings: LeverSavings;
+}
+
+export interface AnalysisResult {
+  lines: LineResult[];
+  totals: AnalysisTotals;
+  alreadyEfficient: boolean;      // monthly savings below the efficiency threshold
+  suggestMeterlineCall: boolean;  // monthly savings above the call threshold
+}
