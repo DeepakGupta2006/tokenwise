@@ -29,11 +29,15 @@ Live: https://tokenwise-rho.vercel.app
 
 ## Day 4 — 2026-12-18
 
-**Hours worked:**
-**Shipped today:**
-**Learned:**
-**Stuck on:**
-**Tomorrow:**
+**Hours worked:** 4
+**Shipped today:** The plain-English AI intake. A visitor describes their workload, Gemini 3.5 Flash-Lite turns it into JSON, my code checks that JSON with Zod, and the visitor reviews and edits the draft before any cost is calculated. Values the AI guessed carry a "Guessed" label, and the code demotes any number it cannot find in the visitor's text. If anything fails, a clear message points to the manual form. Added limits: 1,000 characters of input, 5 calls per 10 minutes and 15 a day per visitor, 300 calls a day in total, and a $1 daily spend cap kept in Upstash Redis (each call reserves its worst-case cost first, then settles the real cost). If Redis is unreachable, the AI switches itself off. Wrote PROMPTS.md from the real prompt and added 57 tests (92 in total), including tests for bad model output and for the spend cap. Lighthouse on mobile, run locally: Performance 99 after I trimmed browser code.
+**Hardest bug:** The first real call to Gemini failed with HTTP 400, "schema produces a constraint that has too many states for serving". All my tests had passed because my fake Gemini never checked the schema. I had sent Gemini the full schema made by Zod, with number limits, array limits and a list of 16 model ids. I fixed it by sending a simple schema (shapes and short lists only) and keeping every strict rule in Zod, which checks the answer in code. A mock cannot tell you what the real API refuses.
+**Decision I reversed:** I first sent the strict Zod-generated schema to Gemini so the model itself could not break any rule. I reversed that after the 400 error. The model now gets a simple schema, and the strict checks run on my side, so safety did not change.
+**How the intake prompt evolved:** Input that broke the early version: "I use Claude a bit for my side project, not sure how much." It returned no workload and showed "Try naming the model", although I had named one. I added rule 14: if a model is named but no volume is given, return one draft with empty volumes marked Guessed, and only return nothing when there is no LLM use at all. I also changed the message. The other five test inputs are in PROMPTS.md with what really came back.
+**Learned:** Gemini bills hidden "thinking" tokens as output, so I set thinking to minimal and count the real usage. A spend cap needs a reserve-then-settle step, because the cost is only known after the call. When the counter store fails, the safe choice is to switch the AI off instead of running with no limit. Pulling a small list of field names out of a big schema file cut the browser code and moved Lighthouse Performance from about 86 to 99.
+**Stuck on:** Getting Upstash and the Gemini key working locally, and reading a 502 with no reason shown. I added a technical reason to the response in development only, which made the Gemini error visible.
+**AI tool usage:** I used Claude to write the intake code, tests and PROMPTS.md. I ran everything myself, created the Gemini key and Upstash database, read the real Gemini error, reported it, tested the inputs in the browser, and wrote down what each one returned.
+**Tomorrow:** Save reports and leads (Supabase), the email with the report, and the public share page. Hold the customer conversations.
 
 ## Day 5 — 2026-12-19
 
@@ -63,3 +67,4 @@ Live: https://tokenwise-rho.vercel.app
 - 2026-12-17: Inputs are saved in the browser only (localStorage). This changes on Day 5 if reports are saved to a server, and the text on the page must change with it.
 - 2026-12-17: The page shows no results until every workload is valid, so totals never leave a workload out.
 - 2026-12-16: OpenAI and Anthropic cache write prices use the short (30-minute and 5-minute) windows. Longer cache windows and OpenAI's background-request discounts are not modelled.
+- 2026-12-18: The AI intake uses Gemini 3.5 Flash-Lite with thinking set to minimal, and a $1 daily spend cap (the assignment allows up to $5). If the counter store is unreachable, the AI switches off and the manual form keeps working.
