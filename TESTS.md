@@ -60,6 +60,44 @@ The engine tests use a small made-up price table (Big, Mid, Small, Tiny) so ever
 | Money format | whole dollars for big amounts, cents for small | $1,235 and $12.30 |
 | Money format | never -$0.00 or NaN | tiny negatives and NaN show $0.00 |
 
-## Still to add
+## src/lib/intake/intake.test.ts (30 tests, validating the AI answer, form text, prompt)
 
-- At least 2 tests for validating LLM intake output (Day 4): valid output passes; wrong model name, negative number, missing field and non-JSON output are rejected.
+| Area | Test | What it covers |
+| --- | --- | --- |
+| Validating LLM output | matches the schema | a correct answer passes |
+| Validating LLM output | code fence | JSON wrapped in a code fence is still read |
+| Validating LLM output | not JSON | plain text is rejected |
+| Validating LLM output | more than 10 workloads | rejected |
+| Validating LLM output | which field was wrong | the error names the field |
+| Form text | answer to form text | unknown values become empty fields, not zeros |
+| Guessed marks | figure traced to the text | stays marked as read |
+| Guessed marks | "nightly" times 30 | a real period is accepted |
+| Guessed marks | figure the text never said | demoted to guessed |
+| Guessed marks | percentages | guessed unless the person gave one |
+| Guessed marks | notes, k / m / comma suffixes, straight copy | traceability rules |
+| Safety of input | angle brackets, control characters | removed so the text cannot close our wrapper tag |
+| Prompt | model list, data-not-instructions rule | rendered prompt lists every priced model |
+| Prompt | model named but no numbers | prompt asks for a draft with empty volumes instead of nothing |
+| Prompt | PROMPTS.md | shows the exact prompt that is sent |
+| Schema | JSON schema sent to Gemini | stays simple (no limits Gemini refuses); Zod still rejects unknown models, negatives and over 100 |
+
+## src/lib/intake/run.test.ts (27 tests, the intake pipeline and spend cap)
+
+| Area | Test | What it covers |
+| --- | --- | --- |
+| Happy path | draft returned | one model call, real cost recorded |
+| Happy path | text wrapped and instructions sent | visitor text is data |
+| Privacy | logs | visitor text is never logged |
+| Fail closed | counter store down | AI switches off, nothing is called |
+| Fail closed | production without Redis | no store, AI switches off |
+| Rate limits | per address (10 min and per day) | one address cannot use up the limit of others |
+| Spend cap | daily call count and daily dollars | everyone stopped, reservation handed back |
+| Spend cap | production cap under $5 a day | assignment ceiling checked in code |
+| Bad answers | not JSON, unknown model id | ignored, cost still counted |
+| Bad answers | no workload in the text | clear message |
+| Errors | model error, timeout | clear message, technical reason only in the log |
+| Cost math | micro-dollars | no rounding drift, reservation above a normal call |
+| Stores | memory and Upstash | add, subtract, expiry, authenticated pipeline, error reply throws |
+
+Total: 92 tests, all passing.
+
