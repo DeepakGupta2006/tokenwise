@@ -95,7 +95,7 @@ export function parseLine(form: FormLine): ParsedLine {
 
 // ---- What we save in the browser ----
 
-const StoredLineSchema = z.object({
+export const FormLineSchema = z.object({
   id: z.string().min(1).max(40),
   modelId: z.string().max(80),
   requests: z.string().max(30),
@@ -109,7 +109,7 @@ const StoredLineSchema = z.object({
 
 export const StoredWorkloadSchema = z.object({
   version: z.literal(1),
-  lines: z.array(StoredLineSchema).min(1).max(MAX_LINES),
+  lines: z.array(FormLineSchema).min(1).max(MAX_LINES),
 });
 
 export function serializeWorkload(lines: FormLine[]): string {

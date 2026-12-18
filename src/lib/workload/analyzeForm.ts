@@ -9,6 +9,14 @@ export interface FormAnalysis {
   result: AnalysisResult | null;
 }
 
+/** Check every line for bad values. Does no cost maths. */
+export function validateLines(lines: FormLine[]): LineErrors[] {
+  return lines.map((form) => {
+    const parsed = parseLine(form);
+    return parsed.ok ? {} : parsed.errors;
+  });
+}
+
 /** Check every line and, only if all are valid, run the cost engine on them. */
 export function analyzeForm(lines: FormLine[]): FormAnalysis {
   const errors: LineErrors[] = [];

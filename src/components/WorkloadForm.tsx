@@ -2,6 +2,7 @@
 
 import { MODELS } from '@/lib/data/models';
 import type { Provider, Quality, TaskType } from '@/lib/engine/types';
+import type { InferrableField } from '@/lib/intake/fields';
 import { MAX_LINES, type FieldName, type FormLine, type LineErrors } from '@/lib/workload/schema';
 
 const PROVIDER_NAMES: Record<Provider, string> = {
@@ -43,6 +44,10 @@ interface Props {
   onAdd: () => void;
   onRemove: (id: string) => void;
   onReset: () => void;
+  /** Review mode: shows which values the AI guessed, and hides the buttons that only make sense for the real form. */
+  draft?: boolean;
+  inferred?: Record<string, InferrableField[]>;
+  labels?: Record<string, string>;
 }
 
 function Field({
@@ -50,18 +55,25 @@ function Field({
   label,
   hint,
   error,
+  guessed,
   children,
 }: {
   id: string;
   label: string;
   hint?: string;
   error?: string;
+  guessed?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="text-sm font-medium">
         {label}
+        {guessed && (
+          <span className="ml-2 rounded bg-amber-200 px-1.5 py-0.5 text-xs font-semibold text-amber-950 dark:bg-amber-900 dark:text-amber-100">
+            Guessed
+          </span>
+        )}
       </label>
       {children}
       {hint && (
@@ -78,18 +90,19 @@ function Field({
   );
 }
 
-export function WorkloadForm({ lines, errors, onChange, onAdd, onRemove, onReset }: Props) {
+export function WorkloadForm({ lines, errors, onChange, onAdd, onRemove, onReset, draft, inferred, labels }: Props) {
   const providers = Object.keys(PROVIDER_NAMES) as Provider[];
 
   return (
     <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()} noValidate>
       {lines.map((line, index) => {
         const err = errors[index] ?? {};
+        const guessed = (field: InferrableField) => Boolean(inferred?.[line.id]?.includes(field));
         const textField = (name: FieldName & keyof FormLine, label: string, hint: string, suffix?: string) => {
           const id = `${line.id}-${name}`;
           const describedBy = [hint ? `${id}-hint` : '', err[name] ? `${id}-error` : ''].filter(Boolean).join(' ');
           return (
-            <Field id={id} label={label} hint={hint} error={err[name]}>
+            <Field id={id} label={label} hint={hint} error={err[name]} guessed={guessed(name)}>
               <div className="flex items-center gap-2">
                 <input
                   id={id}
@@ -113,16 +126,26 @@ export function WorkloadForm({ lines, errors, onChange, onAdd, onRemove, onReset
             key={line.id}
             className="flex flex-col gap-4 rounded-lg border border-zinc-300 p-4 dark:border-zinc-700"
           >
-            <legend className="px-2 text-base font-semibold">Workload {index + 1}</legend>
+            <legend className="px-2 text-base font-semibold">
+              Workload {index + 1}
+              {labels?.[line.id] ? `: ${labels[line.id]}` : ''}
+            </legend>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id={`${line.id}-modelId`} label="Model you use today" error={err.modelId}>
+              <Field id={`${line.id}-modelId`} label="Model you use today" error={err.modelId} guessed={guessed('modelId')}>
                 <select
                   id={`${line.id}-modelId`}
                   value={line.modelId}
                   onChange={(e) => onChange(line.id, { modelId: e.target.value })}
+                  aria-invalid={err.modelId ? true : undefined}
+                  aria-describedby={err.modelId ? `${line.id}-modelId-error` : undefined}
                   className={inputClass}
                 >
+                  {line.modelId === '' && (
+                    <option value="" disabled>
+                      Choose a model…
+                    </option>
+                  )}
                   {providers.map((p) => (
                     <optgroup key={p} label={PROVIDER_NAMES[p]}>
                       {MODELS.filter((m) => m.provider === p).map((m) => (
@@ -135,7 +158,7 @@ export function WorkloadForm({ lines, errors, onChange, onAdd, onRemove, onReset
                 </select>
               </Field>
 
-              <Field id={`${line.id}-task`} label="What is it used for?">
+              <Field id={`${line.id}-task`} label="What is it used for?" guessed={guessed('task')}>
                 <select
                   id={`${line.id}-task`}
                   value={line.task}
@@ -157,7 +180,7 @@ export function WorkloadForm({ lines, errors, onChange, onAdd, onRemove, onReset
               {textField('outputTokens', 'Output tokens', 'Per request: what the model writes back.')}
             </div>
 
-            <Field id={`${line.id}-quality`} label="How good must the answers be?">
+            <Field id={`${line.id}-quality`} label="How good must the answers be?" guessed={guessed('quality')}>
               <select
                 id={`${line.id}-quality`}
                 value={line.quality}
@@ -203,6 +226,7 @@ export function WorkloadForm({ lines, errors, onChange, onAdd, onRemove, onReset
         );
       })}
 
+      {!draft && (
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
@@ -223,7 +247,8 @@ export function WorkloadForm({ lines, errors, onChange, onAdd, onRemove, onReset
           <p className={`text-sm ${secondaryText}`}>You can add up to {MAX_LINES} workloads.</p>
         )}
       </div>
-      <p className={`text-sm ${secondaryText}`}>Your inputs are saved in this browser only.</p>
+      )}
+      {!draft && <p className={`text-sm ${secondaryText}`}>Your inputs are saved in this browser only.</p>}
     </form>
   );
 }
