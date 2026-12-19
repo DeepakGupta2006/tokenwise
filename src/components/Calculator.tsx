@@ -10,6 +10,7 @@ import { clearLines, loadLines, saveLines } from '@/lib/workload/storage';
 import { DraftReview, type DraftState } from './DraftReview';
 import { IntakeBox } from './IntakeBox';
 import { ResultsPanel } from './ResultsPanel';
+import { SaveReport } from './SaveReport';
 import { WorkloadForm } from './WorkloadForm';
 
 export function Calculator() {
@@ -115,6 +116,9 @@ export function Calculator() {
           Your savings
         </h2>
         <ResultsPanel result={analysis.result} hasErrors={hasErrors} />
+        {analysis.result && analysis.result.totals.currentMonthly > 0 && (
+          <SaveReport lines={lines} result={analysis.result} />
+        )}
       </section>
     </div>
   );

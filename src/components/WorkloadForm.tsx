@@ -248,7 +248,7 @@ export function WorkloadForm({ lines, errors, onChange, onAdd, onRemove, onReset
         )}
       </div>
       )}
-      {!draft && <p className={`text-sm ${secondaryText}`}>Your inputs are saved in this browser only.</p>}
+      {!draft && <p className={`text-sm ${secondaryText}`}>Your inputs are kept in this browser. They are sent to our server only if you save a report.</p>}
     </form>
   );
 }

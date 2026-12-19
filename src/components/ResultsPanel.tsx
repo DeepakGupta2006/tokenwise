@@ -151,7 +151,11 @@ export function ResultsPanel({ result, hasErrors }: { result: AnalysisResult | n
       {result.suggestMeterlineCall && (
         <p className="rounded-md border border-zinc-300 p-3 dark:border-zinc-700">
           Savings of this size are worth a conversation. A short call with Meterline could check these numbers
-          against your real invoices.
+          against your real invoices.{' '}
+          <a href="#save-report" className="font-semibold text-blue-700 underline dark:text-blue-300">
+            Save this report and ask for a call
+          </a>
+          .
         </p>
       )}
 
