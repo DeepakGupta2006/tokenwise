@@ -41,11 +41,13 @@ Live: https://tokenwise-rho.vercel.app
 
 ## Day 5 — 2026-12-19
 
-**Hours worked:**
-**Shipped today:**
-**Learned:**
-**Stuck on:**
-**Tomorrow:**
+**Hours worked:** 4
+**Shipped today:** Saving and sharing. A visitor can save a report, which the server recalculates from the form lines with the same cost engine (the browser's own numbers are never sent or trusted) and stores in Supabase under a random 10-character id. Each report has a public page at /r/<id> that shows models, volumes and savings but never an email or company name, plus a generated social preview image with the savings figure and Twitter/X card tags. After seeing results, a visitor can leave an email (company, role and spend band optional) and gets an email through Resend with the link. The offer next to the report follows the engine's own flags: over $1,000 a month a call with Meterline is shown prominently, under $50 or already efficient says so and offers a "tell me when prices drop" signup instead. Abuse protection on both new endpoints: per-address hourly and daily limits, one email address at most 3 times a day, a daily cap on emails sent (80, below Resend's free 100), a hidden bot field, small request sizes, and both endpoints switch themselves off if the database or counter store is unavailable. The report page also has Copy link and Post on X buttons, because the share page is the growth loop. Added 48 tests (140 in total).
+**Learned:** Supabase Row Level Security with no policies means the public key can read nothing, so only my server (holding the service key) touches the data. Next.js with Cache Components needs data that depends on the URL inside a Suspense boundary, so the report page shows a shell and streams the report. An unknown report id therefore shows the not-found page with HTTP status 200 instead of 404, which is a known limit of streaming. Resend only delivers to my own address until I verify a domain, so the app stores the lead anyway and tells the visitor when the email could not be sent.
+**Hardest bug:** Saving a report failed with HTTP 404 from Supabase, and for a while the only thing I saw was "We could not save your report". I added the error code from Supabase to the server log (only the code and a short message, never the row), and it said PGRST125, "Invalid path specified in request URL". The cause was that I had pasted the project URL from the API page with "/rest/v1/" on the end, and my code added "/rest/v1/" again. I fixed my .env.local line, and also made the code use only the project address, so a pasted path cannot break it again.
+**Decision I reversed:** I first applied the same per-visitor limits (10 saved reports an hour) everywhere. While testing on my own computer I locked myself out with a 429, because my failed attempts were counted too. Now the per-visitor limits are loosened outside production only, and the daily totals (reports and emails) stay the same everywhere.
+**Stuck on:** Getting the database connected. First the Supabase URL had a path on the end (404, then PGRST125). Then I was not sure which key to use, because the new project shows a Publishable key and a Secret key, and only the secret one works from my server. The new secret keys also have to be sent in the apikey header only, not as a Bearer token, so I changed the client to handle both key types. I also turned off "grant API access to new tables automatically", so I added explicit grants for the server role in schema.sql. Each wrong guess cost a restart of the dev server.
+**Tomorrow:** Deploy with the new variables, run Lighthouse on the live URL, take screenshots and a demo video, and write README, ARCHITECTURE, RETRO, GTM, UNIT_ECONOMICS, METRICS, LANDING_COPY and CUSTOMER_CONVERSATIONS. Submit before the deadline.
 
 ## Day 6 — 2026-12-20
 
@@ -68,3 +70,5 @@ Live: https://tokenwise-rho.vercel.app
 - 2026-12-17: The page shows no results until every workload is valid, so totals never leave a workload out.
 - 2026-12-16: OpenAI and Anthropic cache write prices use the short (30-minute and 5-minute) windows. Longer cache windows and OpenAI's background-request discounts are not modelled.
 - 2026-12-18: The AI intake uses Gemini 3.5 Flash-Lite with thinking set to minimal, and a $1 daily spend cap (the assignment allows up to $5). If the counter store is unreachable, the AI switches off and the manual form keeps working.
+- 2026-12-19: Saved reports are public to anyone with the link and contain no email or company name. They are stored with the cost analysis as it was on the day, so a report does not change when prices change later.
+- 2026-12-19: Until a sending domain is verified in Resend, emails can only be delivered to the account owner's address. Leads are stored regardless, and the page shows the share link.
