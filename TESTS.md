@@ -99,5 +99,52 @@ The engine tests use a small made-up price table (Big, Mid, Small, Tiny) so ever
 | Cost math | micro-dollars | no rounding drift, reservation above a normal call |
 | Stores | memory and Upstash | add, subtract, expiry, authenticated pipeline, error reply throws |
 
-Total: 92 tests, all passing.
+## src/lib/reports/reports.test.ts (21 tests, saving reports, public view, offers)
 
+| Area | Test | What it covers |
+| --- | --- | --- |
+| Ids | 10 characters, all different | 500 ids are unique and pass the check |
+| Ids | rejects anything we could not make | empty, short, capitals, quotes and SQL text are refused before any database call |
+| Building | engine runs on the server | saved savings equal the engine's own result, annual is 12 times monthly |
+| Building | bad value, zero cost | refused with a clear message |
+| Public view | only models, volumes and savings | an email or company in the row never reaches the public view |
+| Public view | not a report | null, missing fields and wrong types return null |
+| Saving | stores the row | the row has no email or company column |
+| Saving | browser numbers ignored | extra fields such as a claimed saving are refused |
+| Saving | bad lines, 0 or 11 lines | refused, nothing stored |
+| Limits | per address per hour, daily total | one address cannot use up the limit of others |
+| Fail closed | no database, no store, store error | saving switches itself off with a 503 |
+| Errors | insert refused | clear message, 502 |
+| Loading | found, unknown, bad id, database error | only a real report is shown |
+| Offers | call / alerts / save | over $1,000 offers a call, efficient or nothing to save offers price alerts, else a plain save |
+
+## src/lib/leads/leads.test.ts (23 tests, lead form, email, database client)
+
+| Area | Test | What it covers |
+| --- | --- | --- |
+| Validation | email alone, trimmed and lowercased | optional fields may be empty |
+| Validation | bad email, long company, unknown role or band, extra field, unknown report | all rejected |
+| Saving | stores the lead, emails the link | the link points to the report, and the row records that it was emailed |
+| Saving | email fails, or no email key | the lead is still kept and the visitor is told |
+| Saving | unknown report | 404, nothing stored |
+| Bots | hidden field filled in | looks like success, nothing stored or sent |
+| Limits | per address, per email, daily email cap | emails stop at the cap but leads are still kept |
+| Fail closed | no database, store error | switched off |
+| Privacy | error messages | never repeat what the visitor typed |
+| Email | subject, link, escaping | no savings promised under $50, visitor email never in the body |
+| Email | Resend request | one authenticated request, throws when refused |
+| Database | insert and read | service key header, exact match filter |
+| Database | error reason | only Supabase code and message in the error, never the row |
+| Database | pasted path | a "/rest/v1" or trailing slash after the project address is ignored |
+| Database | key types | new secret keys go in the apikey header only, old JWT keys also as Bearer |
+
+## src/lib/http.test.ts (4 tests, request helpers)
+
+| Test | What it covers |
+| --- | --- |
+| address hash | a short one-way hash, never the address |
+| reading JSON | refuses other websites, big bodies and non-JSON |
+| public link base | uses the configured site address, ignores a non-http value |
+| save limits | real limits in production | per-address limits are loosened only outside production, daily totals never |
+
+Total: 140 tests, all passing.
