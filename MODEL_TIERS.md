@@ -10,6 +10,21 @@ The cost engine only recommends a switch when the new model meets the quality ti
 | 2 (mid) | Strong general model | "Good enough" for chat, code, RAG and agentic work. |
 | 3 (small) | Good for simple work | "Cheapest" for any task, and "good enough" for easy tasks (classification, summarisation). |
 
+## Which tiers are allowed for each task type
+
+This is exactly what the engine does (`maxTierAllowed` in `src/lib/engine/pricing.ts`). The task type decides how low a tier is acceptable when the user says "good enough".
+
+| Task type | Must stay frontier | Good enough is fine | Cheapest that works | Routed 60% to a small model (only when frontier is required) |
+| --- | --- | --- | --- | --- |
+| Classification / extraction | tier 1 only | tier 1 to 3 | tier 1 to 3 | yes |
+| Summarisation | tier 1 only | tier 1 to 3 | tier 1 to 3 | yes |
+| Chat | tier 1 only | tier 1 to 2 | tier 1 to 3 | yes |
+| RAG / Q&A | tier 1 only | tier 1 to 2 | tier 1 to 3 | yes |
+| Code generation | tier 1 only | tier 1 to 2 | tier 1 to 3 | no |
+| Agentic / multi-step | tier 1 only | tier 1 to 2 | tier 1 to 3 | no |
+
+Reasoning: classification and summarisation are bounded tasks that small models do well, so a small model is allowed even at "good enough". Chat and RAG need more general ability, so the floor is tier 2. Code and agentic work fail in expensive ways when a model loses the thread, so I never route them to a small model and the floor at "good enough" is tier 2. These rules are my judgment. They are not benchmark results.
+
 Tiers are ONE scale across all providers. A provider's second-best model is not automatically tier 2: it is placed by quality, not by where it sits in that provider's price range.
 
 ## Placements
