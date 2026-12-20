@@ -4,7 +4,7 @@ All numbers in this file are targets and assumptions, not measurements. Tokenwis
 
 ## The exact target user
 
-A **founding engineer or first backend engineer at a seed-stage SaaS startup** (3 to 15 people, before Series A) whose product calls OpenAI, Anthropic or Gemini, and whose monthly LLM bill has just passed about $1,000. Second user: the **technical founder** at the same company, who pays the invoice. Not "AI startups" in general: a person who has one model in production, no one assigned to cost, and a card that gets charged every month.
+A **founding engineer or first backend engineer at a seed-stage SaaS startup** (3 to 15 people, before Series A) whose product calls OpenAI, Anthropic or Gemini, and whose monthly LLM bill has just passed about $1,000. Second user: the **technical founder** at the same company, who pays the invoice. Not "AI startups" in general: a person who has one model in production, no one assigned to cost, and a card that gets charged every month. A customer conversation added a third person: the **lead who pays the invoice but hands cost work to an intern** and has never tried to reduce it. For that person the pitch is "see what you would save in one minute".
 
 ## The moment they need it
 
