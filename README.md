@@ -4,16 +4,16 @@ Tokenwise is a free web app that shows engineers and founders how much they coul
 
 **Live app:** https://tokenwise-rho.vercel.app
 
-**Demo video (about 2 minutes):** VIDEO_LINK_HERE
+**Demo video (about 2 minutes):** https://youtu.be/537-06lx3ks
 
 ## Screenshots
 
-| Results page | Plain-English intake, draft for review |
-| --- | --- |
+| Results page                                                                                   | Plain-English intake, draft for review                                        |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | ![Results page with the headline savings and the lever chart](docs/screenshots/01-results.png) | ![Intake draft showing guessed values](docs/screenshots/02-intake-review.png) |
 
-| Public share page | Save form after the results |
-| --- | --- |
+| Public share page                                                                    | Save form after the results                                 |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
 | ![Public report page with no email or company](docs/screenshots/03-share-report.png) | ![Save this report form](docs/screenshots/04-save-form.png) |
 
 ## What it does
@@ -49,16 +49,16 @@ npm test        # 140 tests, see TESTS.md
 
 Never commit `.env.local`. Only `NEXT_PUBLIC_SITE_URL` is public. Every other value is a secret or server-only setting.
 
-| Name | What it is for | Without it |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | Google AI key for the plain-English intake | AI box switches off, manual form works |
-| `INTAKE_ENABLED` | Set to `false` to switch the AI intake off | on by default |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Counters for rate limits and the daily spend cap | AI intake and saving switch off (fail closed) |
-| `SUPABASE_URL` | Project address, like `https://xxxx.supabase.co` (no path on the end) | Saving reports and leads switches off |
-| `SUPABASE_SERVICE_KEY` | The **secret** key (server only) | same |
-| `RESEND_API_KEY` | Sends the report email | Lead is stored, email is skipped, visitor is told |
-| `EMAIL_FROM` | Sender, for example `Tokenwise <onboarding@resend.dev>` | uses that default |
-| `NEXT_PUBLIC_SITE_URL` | Public address of the site, used in email links | uses the request address |
+| Name                                                 | What it is for                                                        | Without it                                        |
+| ---------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------- |
+| `GEMINI_API_KEY`                                     | Google AI key for the plain-English intake                            | AI box switches off, manual form works            |
+| `INTAKE_ENABLED`                                     | Set to `false` to switch the AI intake off                            | on by default                                     |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Counters for rate limits and the daily spend cap                      | AI intake and saving switch off (fail closed)     |
+| `SUPABASE_URL`                                       | Project address, like `https://xxxx.supabase.co` (no path on the end) | Saving reports and leads switches off             |
+| `SUPABASE_SERVICE_KEY`                               | The **secret** key (server only)                                      | same                                              |
+| `RESEND_API_KEY`                                     | Sends the report email                                                | Lead is stored, email is skipped, visitor is told |
+| `EMAIL_FROM`                                         | Sender, for example `Tokenwise <onboarding@resend.dev>`               | uses that default                                 |
+| `NEXT_PUBLIC_SITE_URL`                               | Public address of the site, used in email links                       | uses the request address                          |
 
 ### Set up the services (all have free plans)
 
