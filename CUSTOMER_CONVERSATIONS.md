@@ -34,4 +34,15 @@ He tried the calculator with a bigger workload than his real bill (it showed $70
 
 ## Conversation 3
 
-NOT HELD YET. Replace this block the same way.
+- **Who:** Akash G., engineer or developer at a small development company
+- **Company stage:** small team, stage not stated
+- **Approximate monthly LLM spend:** $70 to $80, on one OpenAI model
+- **When and how:** WhatsApp chat, 20 December 2026, about 7:37 to 7:45 pm. He used the live site, created a report and sent me screenshots of it before answering.
+
+I sent him the link and six questions. He pays for the OpenAI API to generate code snippets: "I Pay for gpt-6.1 terra Open ai api for generating code snippets". His budget is "around 70-80$ for some use cases i need to purchases some extra tokens". Asked which part costs the most, he said "I have no idea my assistant does this job for me he handles all the financial terms for me". On cutting costs: "Some times I need to reduce the cost due to the limited team size but in most of the cases its no big isssue". On the site: "No its was clean and readable". On paying: "If it manages good for me then its okay i will adapt".
+
+His report showed a current bill of $175 a month and about $116 of savings, higher than the $70 to $80 he says he pays, so he was trying a larger workload, not entering his real usage.
+
+**Most surprising:** this is the second person in a row who pays for an API and does not see the bill, because an assistant or an intern handles it. The buyer and the person who sees the numbers are not the same.
+
+**What it changed:** I added "Send it to whoever manages your API bill" to the share-link text on the save form, so the report is easy to forward to that person.
