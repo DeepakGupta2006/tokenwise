@@ -40,7 +40,7 @@ One time it was wrong and I caught it: the intake code passed all its tests but 
 
 ## 5. Self-rating (1 to 10)
 
-- **Discipline: 8.** Commits on five different days and a build-log entry every day, but Day 3 was only 3 hours, and the customer conversations started later than they should have.
+- **Discipline: 8.** Commits on six different days and a build-log entry every day, but Day 3 was only 3 hours, and the customer conversations started later than they should have.
 - **Code quality: 8.** Typed, small pure functions, 140 tests, CI green, all limits in one file each. Some UI components are longer than I would like.
 - **Design sense: 6.** The report page is clear and passes accessibility, but it is a clean dark layout, not a distinctive brand, and I did not test it on many devices.
 - **Problem-solving: 8.** I found the Gemini schema limit and the Supabase URL problem by reading real errors, not by guessing.
