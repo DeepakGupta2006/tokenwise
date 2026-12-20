@@ -51,11 +51,11 @@ Live: https://tokenwise-rho.vercel.app
 
 ## Day 6 — 2026-12-20
 
-**Hours worked:**
-**Shipped today:**
-**Learned:**
-**Stuck on:**
-**Tomorrow:**
+**Hours worked:** 3
+**Shipped today:** Deployed Day 5 and checked it live: the share link and the report email both work on the Vercel site, and CI is green. Wrote the documents the submission needs: ARCHITECTURE (diagram, data flow, stack, cost bounds, what changes at 10,000 reports a day), RETRO, GTM, UNIT_ECONOMICS (with the math and a cost per channel), METRICS, LANDING_COPY and a full README with five decisions. Added a per-task-type tier table to MODEL_TIERS. Put the new headline, subheadline and a five-question FAQ on the home page, so the page matches LANDING_COPY. Ran Lighthouse on the live URL in my browser: Performance 80, Accessibility 100, Best Practices 100, SEO 100.
+**Learned:** Unit economics showed me which channels pay back. With my assumed numbers only the launch post is clearly profitable, and answering forum questions is not, which changed what I would do first. I also learned that a Lighthouse run in a normal browser window with extensions gives a lower Performance score than a clean run, so I re-run it on PageSpeed Insights before trusting 80.
+**Stuck on:** The customer conversations. They must be real, so they depend on other people replying, and I started the messages late. I am not writing anything for them until I have real answers. The 80 on Performance is also below the 85 target, and I am checking whether it is the test setup or the page.
+**Tomorrow:** Re-check Lighthouse, add the screenshots and the demo video link to the README, write the three customer conversations from real answers, and submit the Google Form and the Internshala assignment before the deadline.
 
 ## Assumptions
 
@@ -72,3 +72,4 @@ Live: https://tokenwise-rho.vercel.app
 - 2026-12-18: The AI intake uses Gemini 3.5 Flash-Lite with thinking set to minimal, and a $1 daily spend cap (the assignment allows up to $5). If the counter store is unreachable, the AI switches off and the manual form keeps working.
 - 2026-12-19: Saved reports are public to anyone with the link and contain no email or company name. They are stored with the cost analysis as it was on the day, so a report does not change when prices change later.
 - 2026-12-19: Until a sending domain is verified in Resend, emails can only be delivered to the account owner's address. Leads are stored regardless, and the page shows the share link.
+- 2026-12-20: GTM.md and UNIT_ECONOMICS.md use assumed numbers (a customer paying $2,400 a month, 15% gross margin, 18 months lifetime, an assumed funnel). They are targets, not measurements, and Meterline is fictional.
