@@ -19,7 +19,18 @@ When he tried the tool he entered a much larger classification workload than his
 
 ## Conversation 2
 
-NOT HELD YET. Replace this block with the write-up (150 to 300 words): name or initials, role, company stage, monthly spend, 3 or more direct quotes, most surprising thing, what it changed.
+- **Who:** Sarthak A., engineer or developer, a college friend working at a small software company
+- **Company stage:** small company, stage not stated
+- **Approximate monthly LLM spend:** $80 to $90, sometimes above $100, on one Google Gemini model
+- **When and how:** WhatsApp chat, 20 December 2026, about 4:17 to 4:29 pm. He used the live site and sent me screenshots of his result and his share link before answering.
+
+I sent him the link and the six questions. He pays for a Gemini API and wrote "I Spend around 80-90$ per month and also sometimes above 100$ per month according to the traffic on the api". He knows part of his costs: "Yes i do know costs of the major parts being used in the projects but not all the parts". He has tried to cut the bill more than once, but "due to sudden traffic and some hardware limitations I only get to see the diffrence of about 2-3% in the final bill". On the site he wrote "the interface was good and user freindly I did not get any problem while using it". On paying: "if it helps me to reduce the cost on my final bill without compromising the quality of the output i would switch on it".
+
+He tried the calculator with a bigger workload than his real bill (it showed $700 a month today and about $641 of savings), so those numbers were an experiment, not his usage.
+
+**Most surprising:** he is the first person I spoke to who had really tried to cut his bill, and his own attempts moved it by only 2 to 3%, because traffic spikes keep changing what he pays.
+
+**What it changed:** I added a sentence to the "How accurate is this?" answer on the home page: a real bill also moves with traffic spikes, so the figure is an estimate at steady volume.
 
 ## Conversation 3
 

@@ -9,7 +9,7 @@ const FAQ: { question: string; answer: string }[] = [
   {
     question: "How accurate is this?",
     answer:
-      "Prices are the list prices from each provider\u2019s pricing page, with the date we checked them. Savings are estimates: they assume 60% of requests are easy enough for a small model when you must stay on a frontier model, 90% of repeated prompts hit the cache, and a flat 20% discount for committed capacity. Test a cheaper model on your own data before you switch.",
+      "Prices are the list prices from each provider\u2019s pricing page, with the date we checked them. Savings are estimates: they assume 60% of requests are easy enough for a small model when you must stay on a frontier model, 90% of repeated prompts hit the cache, and a flat 20% discount for committed capacity. Your real bill also moves with traffic spikes, so treat the figure as an estimate at steady volume. Test a cheaper model on your own data before you switch.",
   },
   {
     question: "Does AI calculate my savings?",
